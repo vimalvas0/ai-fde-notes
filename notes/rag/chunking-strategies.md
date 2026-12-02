@@ -22,6 +22,15 @@ Settings that matter:
 | `chunk_size` | Answer split across chunks, little context | Vector blurs several topics, more noise for the model to read |
 | `overlap` | Answer on a boundary is lost | Duplicate chunks, bigger index (10 to 20% of the size is typical) |
 
+### Choosing a chunk size: two limits
+
+A chunk size has a floor and a ceiling.
+
+- **Floor: big enough to hold a meaning on its own.** A chunk should be a complete idea that still makes sense when read alone, such as a full definition, step or answer. A half sentence like "it returns the closest ones" gives the embedding nothing to match and the model nothing to use.
+- **Ceiling: small enough to fit the model's context window.** The model reads every retrieved chunk inside one prompt, so `top_k × chunk_size` plus the system prompt, the question and room for the answer must fit in the context window. The chunk also has to fit the embedding model's own input limit, which is usually much smaller (often 512 tokens) and silently cuts off anything longer.
+
+For example, with 5 retrieved chunks of 800 tokens each, the chunks alone take 4,000 tokens. That fits easily in a 128k window, but in an 8k window it leaves only about 4k for instructions, the question and the answer.
+
 Metadata to keep on every chunk: source file, heading path, position (`char_start`, `char_end`). Without it you cannot cite a source or check why a chunk was returned.
 
 ## Example
@@ -58,9 +67,11 @@ Questions to answer from memory when coming back to this note.
 4. When is a structure-aware split better than a fixed-size one, and when is it not possible?
 5. Which metadata do you store with each chunk, and what is each field for?
 6. How are Hit@3 and MRR different?
+7. What sets the smallest and the largest sensible chunk size?
 
 ## See also
 
 - App: [Chunking comparison](../../apps/chunking-comparison/)
 - Diagram: none yet
 - Sources: Qdrant docs (FastEmbed, collections); `langchain-text-splitters` docs (`RecursiveCharacterTextSplitter`)
+- Related: [Basic RAG pipeline](basic-pipeline.md) (where chunking fits in the whole pipeline)

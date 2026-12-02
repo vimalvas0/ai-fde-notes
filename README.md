@@ -28,6 +28,7 @@ Notes, small apps and diagrams for learning and revising how LLMs work and how t
 
 | Note | What it covers |
 | --- | --- |
+| [Basic RAG pipeline](notes/rag/basic-pipeline.md) | The two stages of RAG: indexing (load, split, embed, store) and retrieval plus generation (embed the query, fetch top-K chunks, answer with the LLM) |
 | [Chunking strategies for RAG](notes/rag/chunking-strategies.md) | Recursive (size + overlap) versus heading-aware chunking, the size and overlap trade-offs, and the metadata to keep, compared on a fixed question set |
 
 ### Evals
