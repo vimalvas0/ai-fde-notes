@@ -20,3 +20,4 @@ Topic folders in use or planned: `fundamentals`, `prompting`, `rag`, `agents`, `
 - Never run anything that calls a model or uses an API key (apps, evals, scripts, curl): the user does all key-using testing. Build, typecheck and static checks are fine; for anything that needs a key, say what to run and let the user run it.
 - Notes explain the mechanism in plain words first, then show a concrete example. Keep the "Revise" questions section filled in.
 - `.excalidraw` files are JSON and can be written directly; an `.svg` export still has to be produced from Excalidraw itself, so say so when one is missing.
+- After answering any question in this repo, add the TS/Node concepts it touched to `apps/mcp-server-ts/learning-topics.md` under the matching heading (topic names only, no duplicates). The file is git-ignored locally via `.git/info/exclude`; keep it that way.
