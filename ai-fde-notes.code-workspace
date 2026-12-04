@@ -1,0 +1,105 @@
+{
+  // Open this file in VS Code (File > Open Workspace from File, or `code ai-fde-notes.code-workspace`).
+  // Each app is its own root folder, so it gets its own Python interpreter (.venv),
+  // TypeScript project, terminal cwd and search scope. The first root holds notes,
+  // diagrams and templates; the app folders are hidden there to avoid showing them twice.
+  // To work on one app alone, open just its folder: `code apps/<slug>`.
+  "folders": [
+    {
+      "name": "notes & diagrams",
+      "path": "."
+    },
+    {
+      "name": "app: chunking-comparison",
+      "path": "apps/chunking-comparison"
+    },
+    {
+      "name": "app: document-ask",
+      "path": "apps/document-ask"
+    },
+    {
+      "name": "app: langaph-basics",
+      "path": "apps/langaph-basics"
+    },
+    {
+      "name": "app: lc-hello-world",
+      "path": "apps/lc-hello-world"
+    },
+    {
+      "name": "app: model-router",
+      "path": "apps/model-router"
+    },
+    {
+      "name": "app: prompting-workshop",
+      "path": "apps/prompting-workshop"
+    },
+    {
+      "name": "app: rag-project",
+      "path": "apps/rag-project"
+    },
+    {
+      "name": "app: resume-jd-matcher",
+      "path": "apps/resume-jd-matcher"
+    },
+    {
+      "name": "app: task-manager",
+      "path": "apps/task-manager"
+    },
+    {
+      "name": "app: token-usage-tracker",
+      "path": "apps/token-usage-tracker"
+    },
+    {
+      "name": "app: reflection-agent",
+      "path": "apps/reflection-agent"
+    }
+  ],
+  "settings": {
+    // Hide the app folders inside the "notes & diagrams" root (they have their own roots above).
+    // apps/README.md, docker-compose.yml and litellm-config.yaml stay visible there.
+    "files.exclude": {
+      ".claude/worktrees": true,
+      "apps/chunking-comparison": true,
+      "apps/document-ask": true,
+      "apps/langaph-basics": true,
+      "apps/lc-hello-world": true,
+      "apps/model-router": true,
+      "apps/prompting-workshop": true,
+      "apps/rag-project": true,
+      "apps/resume-jd-matcher": true,
+      "apps/task-manager": true,
+      "apps/token-usage-tracker": true,
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "**/.venv": true,
+      "**/local_cache": true
+    },
+    "search.exclude": {
+      "**/uv.lock": true,
+      "**/package-lock.json": true
+    },
+    // Each Python app picks up the .venv in its own root.
+    "python.terminal.activateEnvironment": true,
+    "python.languageServer": "Pylance",
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.indexing": true,
+    "workbench.colorTheme": "GitHub Light Default",
+    "workbench.iconTheme": "vs-seti",
+    "editor.fontLigatures": true,
+    "editor.fontWeight": "500",
+    "terminal.integrated.fontWeight": "500",
+    "editor.lineHeight": 1.6,
+    "editor.cursorBlinking": "smooth",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.renderLineHighlight": "all",
+    "editor.bracketPairColorization.enabled": true
+  },
+  "extensions": {
+    "recommendations": [
+      "pomdtr.excalidraw-editor",
+      "yzhang.markdown-all-in-one",
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  }
+}

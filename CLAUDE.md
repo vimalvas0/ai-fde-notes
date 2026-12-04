@@ -7,6 +7,7 @@ A learning repo about LLMs: markdown notes, small runnable apps, and Excalidraw 
 - `README.md` — the index of everything in the repo, written for readers. It lists notes, diagrams and apps and nothing else: no setup, layout or how-to-add sections.
 - `notes/<topic>/<slug>.md` — one concept per file, from `templates/note.md`.
 - `apps/<slug>/` — self-contained app with its own dependencies and `README.md` (from `templates/demo-README.md`).
+- `ai-fde-notes.code-workspace` — VS Code multi-root workspace: one root for notes/diagrams, one root per app. A new app needs a `folders` entry and a `files.exclude` entry there.
 - `diagrams/<topic>/<slug>.excalidraw` plus an exported `<slug>.svg` (or image) beside it. Start from `templates/blank.excalidraw`.
 
 Topic folders in use or planned: `fundamentals`, `prompting`, `rag`, `agents`, `evals`, `fine-tuning`, `production`.
